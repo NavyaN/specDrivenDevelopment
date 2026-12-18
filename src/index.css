@@ -1,0 +1,306 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global Styles */
+@layer base {
+  html {
+    background:
+      radial-gradient(ellipse 600px 400px at 20% 15%, rgba(245, 220, 200, 0.6) 0%, transparent 50%),
+      radial-gradient(ellipse 700px 450px at 85% 25%, rgba(230, 220, 245, 0.55) 0%, transparent 55%),
+      radial-gradient(ellipse 500px 500px at 50% 85%, rgba(220, 245, 220, 0.5) 0%, transparent 50%),
+      linear-gradient(135deg, #FFFCF9 0%, #FFFDF8 20%, #F9F7FF 45%, #F7FFF9 70%, #FFFCF9 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  body {
+    @apply text-pastel-charcoal;
+    font-family: system-ui, -apple-system, sans-serif;
+    background: transparent;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-bold;
+  }
+
+  h1 { @apply text-4xl; }
+  h2 { @apply text-3xl; }
+  h3 { @apply text-2xl; }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+  }
+
+  @keyframes fall {
+    to {
+      transform: translateY(100vh);
+      opacity: 0;
+    }
+  }
+
+  .sparkle-fall {
+    position: fixed;
+    top: -50px;
+    font-size: 20px;
+    color: #FFD700;
+    pointer-events: none;
+    z-index: 1;
+    animation: fall 8s linear infinite;
+  }
+
+  .sparkle-fall:nth-child(1) { left: 10%; animation-delay: 0s; }
+  .sparkle-fall:nth-child(2) { left: 20%; animation-delay: 1s; }
+  .sparkle-fall:nth-child(3) { left: 30%; animation-delay: 2s; }
+  .sparkle-fall:nth-child(4) { left: 40%; animation-delay: 3s; }
+  .sparkle-fall:nth-child(5) { left: 50%; animation-delay: 4s; }
+  .sparkle-fall:nth-child(6) { left: 60%; animation-delay: 5s; }
+  .sparkle-fall:nth-child(7) { left: 70%; animation-delay: 6s; }
+  .sparkle-fall:nth-child(8) { left: 80%; animation-delay: 7s; }
+  .sparkle-fall:nth-child(9) { left: 90%; animation-delay: 2.5s; }
+  .sparkle-fall:nth-child(10) { left: 15%; animation-delay: 3.5s; }
+  .sparkle-fall:nth-child(11) { left: 35%; animation-delay: 1.5s; }
+  .sparkle-fall:nth-child(12) { left: 55%; animation-delay: 4.5s; }
+  .sparkle-fall:nth-child(13) { left: 75%; animation-delay: 2s; }
+  .sparkle-fall:nth-child(14) { left: 85%; animation-delay: 5.5s; }
+  .sparkle-fall:nth-child(15) { left: 25%; animation-delay: 6.5s; }
+
+  button {
+    @apply transition duration-300;
+  }
+}
+
+/* Utility Classes */
+@layer components {
+  .card {
+    background: linear-gradient(135deg, #FFFBF5 0%, #FFF5F0 100%);
+    @apply rounded-lg shadow-soft p-6 transition;
+    border: 2px solid rgba(212, 132, 92, 0.25);
+  }
+
+  .card:hover {
+    @apply shadow-medium;
+    transform: translateY(-8px);
+    border-color: rgba(212, 132, 92, 0.4);
+  }
+
+  .btn-primary {
+    @apply bg-pastel-copper-400 hover:bg-pastel-copper-500 text-white py-3 px-6 rounded-lg font-semibold transition duration-300;
+    box-shadow: 0 4px 15px rgba(212, 132, 92, 0.3);
+  }
+
+  .btn-primary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(212, 132, 92, 0.4);
+  }
+
+  .btn-secondary {
+    @apply bg-pastel-gold-400 hover:bg-pastel-gold-500 text-pastel-charcoal py-3 px-6 rounded-lg font-semibold transition duration-300;
+    box-shadow: 0 4px 15px rgba(218, 165, 32, 0.3);
+  }
+
+  .btn-secondary:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(218, 165, 32, 0.4);
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 border-2 border-pastel-blush-100 rounded-lg focus:outline-none focus:ring-2 focus:ring-pastel-copper-400 transition;
+  }
+
+  .error-message {
+    @apply text-red-600 text-sm mt-1;
+  }
+
+  .success-message {
+    @apply text-green-600 text-sm mt-1;
+  }
+}
+
+/* Elegant Decorative Background Pattern */
+html::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    /* Elegant ornamental frame - outer border */
+    linear-gradient(90deg,
+      rgba(212, 132, 92, 0.15) 0%,
+      rgba(212, 132, 92, 0.08) 3%,
+      transparent 6%,
+      transparent 94%,
+      rgba(212, 132, 92, 0.08) 97%,
+      rgba(212, 132, 92, 0.15) 100%),
+
+    linear-gradient(0deg,
+      rgba(218, 165, 32, 0.12) 0%,
+      rgba(218, 165, 32, 0.06) 4%,
+      transparent 8%,
+      transparent 92%,
+      rgba(218, 165, 32, 0.06) 96%,
+      rgba(218, 165, 32, 0.12) 100%),
+
+    /* Ornate corner flourishes - top left */
+    radial-gradient(ellipse 300px 200px at -5% -5%, rgba(212, 132, 92, 0.1) 0%, transparent 60%),
+
+    /* Ornate corner flourishes - top right */
+    radial-gradient(ellipse 350px 220px at 105% -8%, rgba(220, 200, 240, 0.08) 0%, transparent 65%),
+
+    /* Ornate corner flourishes - bottom left */
+    radial-gradient(ellipse 280px 190px at -8% 105%, rgba(200, 240, 200, 0.08) 0%, transparent 60%),
+
+    /* Ornate corner flourishes - bottom right */
+    radial-gradient(ellipse 320px 210px at 108% 103%, rgba(218, 165, 32, 0.08) 0%, transparent 65%),
+
+    /* Decorative diamond pattern - subtle */
+    repeating-linear-gradient(45deg,
+      transparent 0,
+      transparent 50px,
+      rgba(212, 132, 92, 0.05) 50px,
+      rgba(212, 132, 92, 0.05) 100px
+    ),
+
+    repeating-linear-gradient(-45deg,
+      transparent 0,
+      transparent 50px,
+      rgba(220, 200, 240, 0.04) 50px,
+      rgba(220, 200, 240, 0.04) 100px
+    ),
+
+    /* Floral center accents */
+    radial-gradient(ellipse 500px 180px at 50% 5%, rgba(212, 132, 92, 0.07) 0%, transparent 65%),
+    radial-gradient(ellipse 400px 150px at 50% 95%, rgba(218, 165, 32, 0.06) 0%, transparent 60%);
+
+  background-size:
+    100% 100%, 100% 100%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100px 100px, 100px 100px,
+    100% 100%, 100% 100%;
+
+  background-attachment: fixed;
+  z-index: 0;
+}
+
+/* Elegant ornamental details */
+html::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  background-image:
+    /* Repeating ornamental elements */
+    repeating-linear-gradient(90deg,
+      transparent 0,
+      transparent 8%,
+      rgba(218, 165, 32, 0.08) 8%,
+      rgba(218, 165, 32, 0.08) 8.5%,
+      transparent 8.5%,
+      transparent 16%,
+      rgba(218, 165, 32, 0.06) 16%,
+      rgba(218, 165, 32, 0.06) 16.3%,
+      transparent 16.3%,
+      transparent 24%
+    ),
+
+    /* Circular accents - scattered throughout */
+    radial-gradient(circle 35px at 8% 12%, rgba(212, 132, 92, 0.06) 0%, transparent 75%),
+    radial-gradient(circle 45px at 92% 18%, rgba(220, 200, 240, 0.05) 0%, transparent 75%),
+    radial-gradient(circle 30px at 15% 85%, rgba(200, 240, 200, 0.05) 0%, transparent 75%),
+    radial-gradient(circle 50px at 88% 80%, rgba(212, 132, 92, 0.06) 0%, transparent 75%),
+
+    /* Additional elegant accents */
+    radial-gradient(circle 25px at 25% 40%, rgba(218, 165, 32, 0.04) 0%, transparent 75%),
+    radial-gradient(circle 35px at 75% 50%, rgba(212, 132, 92, 0.04) 0%, transparent 75%),
+    radial-gradient(circle 30px at 50% 25%, rgba(220, 200, 240, 0.04) 0%, transparent 75%),
+    radial-gradient(circle 40px at 60% 70%, rgba(200, 240, 200, 0.04) 0%, transparent 75%);
+
+  background-size:
+    100% 15%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%,
+    100% 100%, 100% 100%, 100% 100%, 100% 100%;
+
+  background-attachment: fixed;
+  background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0, 0 0;
+  z-index: 0;
+}
+
+html > body {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+@keyframes bounce-celebration {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes shimmer {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+@keyframes rotate-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.fade-in {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.slide-up {
+  animation: slideUp 0.5s ease-out;
+}
+
+.bounce-celebration {
+  animation: bounce-celebration 2s infinite;
+}
+
+.shimmer {
+  animation: shimmer 2s infinite;
+}
+
+.celebrate {
+  animation: bounce-celebration 1.5s ease-in-out;
+}
